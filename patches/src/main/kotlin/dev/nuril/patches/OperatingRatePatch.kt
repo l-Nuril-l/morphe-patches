@@ -24,6 +24,7 @@ private val COMPATIBILITY_PC_REMOTE = Compatibility(
     appIconColor = 0x1565C0,
     targets = listOf(
         AppTarget(version = "9.1.4"),
+        AppTarget(version = "9.1.5"),
         // Fingerprint does not depend on obfuscated class names, so newer versions
         // are expected to work, but each one still needs a check.
         AppTarget(version = null, isExperimental = true),
@@ -43,8 +44,7 @@ val fixOperatingRatePatch = patch(
     execute {
         var patched = 0
 
-        // Matches MediaFormat.setInteger(..., "operating-rate", 1000) in every method,
-        // including the decoder in nv1 and the other hardcoded 1000 in jr0.
+        // Matches MediaFormat.setInteger(..., "operating-rate", 1000) in every method.
         string(OPERATING_RATE).matchAllMethodIndicesForEach { stringIndex ->
             val literalIndex = (stringIndex + 1..stringIndex + 3).firstOrNull { index ->
                 (getInstructionOrNull(index) as? WideLiteralInstruction)
