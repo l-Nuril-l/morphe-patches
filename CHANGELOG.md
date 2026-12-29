@@ -1,3 +1,9 @@
+## [1.2.0](https://github.com/l-Nuril-l/morphe-patches/compare/v1.1.0...v1.2.0) (2026-12-29)
+
+### ✨ New Features
+
+* add Remote Desktop network stall fix patch ([b718c1b](https://github.com/l-Nuril-l/morphe-patches/commit/b718c1ba658aedfcf3926bd761f742622bd0cbf6))
+
 ## [1.1.0](https://github.com/l-Nuril-l/morphe-patches/compare/v1.0.0...v1.1.0) (2026-12-28)
 
 ### ✨ New Features
